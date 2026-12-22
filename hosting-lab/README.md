@@ -54,7 +54,7 @@ Replace TESTED_COMMIT_SHA with the actual commit. Repeat with the previous SHA t
 
 1. **Send PING** in the [browser](public/lab.js). Nginx serves the page itself. Only the API call needs the other containers.
 2. [Nginx](nginx.conf) makes a request ID and applies limits. Docker DNS resolves api on the shared front network. Nginx forwards the ID, so you can search edge and API logs for the same value.
-3. [Hono](server.ts) opens a TCP socket to redis on the back network. In `*1\\r\\n$4\\r\\nPING\\r\\n`, the star declares a one-element array and the dollar sign declares four bytes. The Go process sends `+PONG\\r\\n`. The API checks the reply and returns JSON. Redis logs the wire message without the HTTP ID. The Go server may log a read error after replying when the one-shot socket closes.
+3. [Hono](server.ts) opens a TCP socket to redis on the back network. In `*1\r\n$4\r\nPING\r\n`, the star declares a one-element array and the dollar sign declares four bytes. The Go process sends `+PONG\r\n`. The API checks the reply and returns JSON. Redis logs the wire message without the HTTP ID. The Go server may log a read error after replying when the one-shot socket closes.
 4. Compare the two timers. Redis time includes connection setup. Browser time also includes the trip to the host, proxy work and reading the response.
 
 ## Break one thing at a time
