@@ -1,0 +1,8 @@
+{
+  "name": "hosting-lab",
+  "private": true,
+  "main": "server.ts",
+  "dependencies": {
+    "hono": "4.12.21"
+  }
+}

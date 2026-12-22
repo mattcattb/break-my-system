@@ -1,0 +1,26 @@
+name: Hosting lab
+on:
+  push:
+    paths: ['hosting-lab/**', 'systems/go-redis', '.github/workflows/hosting-lab.yml']
+  pull_request:
+    paths: ['hosting-lab/**', 'systems/go-redis', '.github/workflows/hosting-lab.yml']
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: hosting-lab
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: git submodule update --init ../systems/go-redis
+      - run: docker compose up -d --build
+      - run: bash smoke.sh
+      - if: failure()
+        run: docker compose logs
+      - if: always()
+        run: docker compose down

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Request lab · Break My System</title>
+  <link rel="stylesheet" href="/style.css" />
+  <script defer src="/lab.js"></script>
+  <header>
+    <strong><b>↯</b> Break My System</strong
+    ><a
+      href="https://github.com/mattcattb/break-my-system/tree/hosting-lab/hosting-lab"
+      >View on GitHub →</a
+    >
+  </header>
+  <main>
+    <small>HOSTING LAB &nbsp; / &nbsp; 01</small>
+    <h1>Follow a request.</h1>
+    <p>
+      Send a real PING to Go Redis. Select a layer to see the code running
+      inside it.
+    </p>
+    <section>
+      <div class="controls">
+        <code><i>GET</i> /api/ping</code><button id="one">Send PING →</button
+        ><button id="burst">Try 6 at once</button>
+      </div>
+      <div id="flow">
+        <button data-layer="0">
+          <svg viewBox="0 0 32 32">
+            <rect x="2" y="4" width="28" height="23" rx="3" />
+            <path d="M2 11h28M6 8h2m2 0h2m-1 8 4 3-4 3m6 0h5" /></svg
+          >Browser<span>HTTP client</span>
+        </button>
+        <button data-layer="1">
+          <svg viewBox="0 0 32 32">
+            <path d="M16 2 28 7v8q0 9-12 15Q4 24 4 15V7Z M10 15l4 4 8-8" /></svg
+          >Nginx<span>edge :3000</span>
+        </button>
+        <button data-layer="2">
+          <svg viewBox="0 0 32 32">
+            <path d="m10 8-8 8 8 8m12-16 8 8-8 8M19 4l-6 24" /></svg
+          >Bun + Hono<span>api :4000</span>
+        </button>
+        <button data-layer="3">
+          <svg viewBox="0 0 32 32">
+            <ellipse cx="16" cy="7" rx="12" ry="5" />
+            <path d="M4 7v18a12 5 0 0 0 24 0V7M4 16a12 5 0 0 0 24 0" /></svg
+          >Go Redis<span>redis :6479</span>
+        </button>
+      </div>
+      <div id="results" aria-live="polite">
+        Ready · Send one request, then try a burst to see what Nginx blocks.
+      </div>
+    </section>
+    <article>
+      <div>
+        <small id="label"></small>
+        <h2></h2>
+        <p id="lesson"></p>
+        <nav>
+          <button data-layer="4">Dockerfile</button
+          ><button data-layer="5">Compose</button
+          ><button data-layer="6">GitHub CI</button>
+        </nav>
+      </div>
+      <div class="source">
+        <a id="file"></a>
+        <pre tabindex="0"></pre>
+      </div>
+    </article>
+  </main>
+</html>

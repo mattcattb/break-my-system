@@ -1,0 +1,230 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f6f6f0;
+  color: #182c2b;
+  font:
+    16px Arial,
+    sans-serif;
+}
+main,
+header {
+  width: min(1080px, 92%);
+  margin: auto;
+}
+header,
+.controls,
+#flow,
+nav,
+#results,
+strong {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+header {
+  justify-content: space-between;
+  border-bottom: 1px solid #d4dad3;
+  padding: 22px 0;
+  font-size: 15px;
+}
+b {
+  background: #163932;
+  color: #c6fd77;
+  padding: 4px 9px;
+  font-size: 22px;
+  border-radius: 8px;
+}
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+  font-size: 14px;
+}
+main {
+  padding: 46px 0;
+}
+small,
+span,
+code,
+pre,
+#results,
+.source a {
+  font:
+    14px/1.55 ui-monospace,
+    monospace;
+}
+small {
+  letter-spacing: 1.5px;
+  font-weight: bold;
+  color: #147563;
+  font-size: 12px;
+}
+h1 {
+  font-size: clamp(40px, 6vw, 68px);
+  letter-spacing: -0.065em;
+  margin: 10px 0;
+}
+p {
+  color: #536260;
+  line-height: 1.6;
+  margin: 0 0 24px;
+}
+section,
+.source {
+  background: #112c2b;
+  color: #ecfff7;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.controls,
+#results {
+  padding: 18px 26px;
+  background: #193837;
+  flex-wrap: wrap;
+}
+code {
+  margin-right: auto;
+}
+i {
+  font-style: normal;
+  color: #bafb78;
+}
+button {
+  cursor: pointer;
+  font: bold 14px Arial;
+  color: inherit;
+  border: 1px solid #63817b;
+  border-radius: 8px;
+  padding: 11px 16px;
+  background: transparent;
+}
+#one {
+  background: #c0fb81;
+  color: #102821;
+  border-color: transparent;
+}
+button:hover,
+button[aria-pressed="true"] {
+  outline: 2px solid #67c3a6;
+  outline-offset: 2px;
+}
+button:disabled {
+  opacity: 0.6;
+}
+#flow {
+  padding: 34px 5%;
+  justify-content: space-between;
+  background: radial-gradient(#31504e 0.9px, transparent 1px) 0 0/14px 14px;
+}
+#flow button {
+  position: relative;
+  width: 19%;
+  background: #1b403d;
+  padding: 18px 0;
+  font-size: 17px;
+}
+#flow button + button:before {
+  content: "⟶";
+  position: absolute;
+  right: 100%;
+  width: 43%;
+  top: 40%;
+  color: #a7ccbf;
+  font: 24px monospace;
+}
+svg {
+  display: block;
+  margin: 0 auto 12px;
+  width: 34px;
+  stroke: #bafb78;
+  stroke-width: 1.7;
+  fill: none;
+}
+span {
+  display: block;
+  font-size: 12px;
+  color: #a7ccbf;
+  margin-top: 5px;
+}
+#results {
+  font-size: 13px;
+  color: #cfe1db;
+  overflow-wrap: anywhere;
+}
+#results button {
+  padding: 5px 10px;
+  color: #bafb78;
+}
+#results .blocked {
+  color: #ffc08c;
+}
+article {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 6%;
+  margin-top: 38px;
+}
+h2 {
+  font-size: 29px;
+  letter-spacing: -1px;
+  margin: 10px 0;
+}
+nav {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+nav button {
+  font-size: 13px;
+  padding: 9px;
+}
+.source {
+  min-width: 0;
+  background: #202e30;
+}
+.source a {
+  display: block;
+  background: #304042;
+  padding: 10px 20px;
+}
+pre {
+  margin: 0;
+  padding: 16px 20px;
+  height: 250px;
+  overflow: auto;
+  color: #d0eddf;
+  font-size: 13px;
+}
+@media (max-width: 720px) {
+  main {
+    padding: 25px 0;
+  }
+  article {
+    grid-template-columns: 100%;
+    gap: 22px;
+  }
+  #flow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  #flow button {
+    width: 100%;
+    font-size: 15px;
+    padding: 12px;
+  }
+  #flow button + button:before {
+    display: none;
+  }
+  .controls,
+  #results {
+    padding: 15px;
+  }
+  code {
+    width: 100%;
+  }
+  header a {
+    font-size: 12px;
+  }
+}

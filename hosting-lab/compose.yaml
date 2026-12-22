@@ -1,0 +1,32 @@
+name: bms-lab
+services:
+  edge:
+    build:
+      context: ..
+      dockerfile: hosting-lab/Dockerfile
+      target: edge
+    ports: ["${BIND_IP:-127.0.0.1}:3000:3000"]
+    depends_on: [api]
+    networks: [front]
+    read_only: true
+    tmpfs: [/tmp]
+  api:
+    build:
+      context: ..
+      dockerfile: hosting-lab/Dockerfile
+      target: api
+    depends_on: [redis]
+    networks: [front, back]
+    read_only: true
+  redis:
+    build:
+      context: ..
+      dockerfile: hosting-lab/Dockerfile
+      target: redis
+    networks: [back]
+    read_only: true
+    tmpfs: ["/data:uid=10001,size=16m"]
+networks:
+  front: {}
+  back:
+    internal: true
